@@ -35,7 +35,6 @@
     line-height: 1.5;
   }
 
-  /* Subtle grid background */
   body::before {
     content: '';
     position: fixed;
@@ -51,7 +50,6 @@
 
   .app { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
 
-  /* Header */
   header {
     display: flex;
     align-items: center;
@@ -60,6 +58,24 @@
     padding-bottom: 20px;
     border-bottom: 1px solid var(--border);
   }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  h1 span { color: var(--accent); font-style: italic; }
+
+  .header-status {
+    margin-left: auto;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .header-status.connected { color: var(--green); }
 
   .btn-settings {
     background: var(--surface);
@@ -76,27 +92,6 @@
   }
   .btn-settings:hover { border-color: var(--accent); color: var(--accent); }
 
-  h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: 28px;
-    letter-spacing: -0.5px;
-    color: var(--text);
-  }
-
-  h1 span { color: var(--accent); font-style: italic; }
-
-  .header-status {
-    margin-left: auto;
-    font-family: 'Geist Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
-  }
-
-  .header-status.connected { color: var(--green); }
-
-  /* Config Panel */
   .config-panel {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -114,12 +109,7 @@
     margin-bottom: 16px;
   }
 
-  .config-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
+  .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .config-grid .full { grid-column: 1 / -1; }
 
   label {
@@ -142,12 +132,10 @@
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
-
   input:focus, textarea:focus, select:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-dim);
   }
-
   input[type="password"] { letter-spacing: 0.1em; }
 
   .btn {
@@ -159,36 +147,15 @@
     cursor: pointer;
     padding: 9px 18px;
     transition: all 0.15s;
-    letter-spacing: 0.01em;
   }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #0e0f11;
-  }
+  .btn-primary { background: var(--accent); color: #0e0f11; }
   .btn-primary:hover { background: #f0cf55; transform: translateY(-1px); }
-  .btn-primary:active { transform: translateY(0); }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--text-dim);
-    border: 1px solid var(--border);
-  }
+  .btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
   .btn-ghost:hover { border-color: var(--text-dim); color: var(--text); }
-
-  .btn-danger {
-    background: rgba(232, 85, 71, 0.15);
-    color: var(--red);
-    border: 1px solid rgba(232, 85, 71, 0.3);
-  }
-  .btn-danger:hover { background: rgba(232, 85, 71, 0.25); }
-
   .btn-sm { padding: 6px 12px; font-size: 12px; }
-  .btn-full { width: 100%; }
 
   .config-actions { margin-top: 14px; display: flex; gap: 8px; }
 
-  /* Tasks */
   .section-header {
     display: flex;
     align-items: center;
@@ -218,9 +185,7 @@
     align-items: center;
     gap: 12px;
   }
-
   .task-card:hover { border-color: var(--text-muted); background: var(--surface2); }
-
   .task-card.active {
     border-color: var(--accent);
     background: var(--accent-glow);
@@ -235,41 +200,21 @@
     margin-bottom: 3px;
     letter-spacing: 0.03em;
   }
-
-  .task-summary {
-    font-size: 13px;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .task-meta {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 3px;
-    font-family: 'Geist Mono', monospace;
-  }
-
+  .task-summary { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-family: 'Geist Mono', monospace; }
   .task-actions { display: flex; gap: 6px; align-items: center; }
 
-  /* Timer display */
   .timer-display {
     font-family: 'Geist Mono', monospace;
     font-size: 11px;
     color: var(--text-muted);
-    min-width: 48px;
+    min-width: 52px;
     text-align: right;
   }
-
-  .timer-display.running {
-    color: var(--running);
-    animation: pulse 2s ease-in-out infinite;
-  }
+  .timer-display.running { color: var(--running); animation: pulse 2s ease-in-out infinite; }
 
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
 
-  /* Start button */
   .btn-start {
     background: transparent;
     border: 1px solid var(--border);
@@ -282,7 +227,6 @@
     transition: all 0.15s;
     white-space: nowrap;
   }
-
   .btn-start:hover { border-color: var(--accent); color: var(--accent); }
 
   .btn-stop {
@@ -297,10 +241,8 @@
     transition: all 0.15s;
     white-space: nowrap;
   }
-
   .btn-stop:hover { background: rgba(232, 85, 71, 0.25); }
 
-  /* Running indicator */
   .running-bar {
     background: var(--surface);
     border: 1px solid var(--accent);
@@ -312,7 +254,6 @@
     gap: 16px;
     box-shadow: 0 0 0 1px var(--accent-dim), 0 0 24px var(--accent-dim);
   }
-
   .running-bar.visible { display: flex; }
 
   .running-dot {
@@ -323,23 +264,9 @@
     animation: pulse 1.2s ease-in-out infinite;
     flex-shrink: 0;
   }
-
   .running-info { flex: 1; min-width: 0; }
-
-  .running-task {
-    font-size: 13px;
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .running-key {
-    font-family: 'Geist Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-  }
-
+  .running-task { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .running-key { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--accent); }
   .running-elapsed {
     font-family: 'Geist Mono', monospace;
     font-size: 22px;
@@ -349,7 +276,6 @@
     flex-shrink: 0;
   }
 
-  /* Log Entry Modal */
   .overlay {
     position: fixed;
     inset: 0;
@@ -361,7 +287,6 @@
     justify-content: center;
     padding: 24px;
   }
-
   .overlay.visible { display: flex; }
 
   .modal {
@@ -374,37 +299,19 @@
     box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,0.03);
     animation: slideUp 0.2s ease;
   }
-
   @keyframes slideUp {
     from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
-  .modal h3 {
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-size: 20px;
-    margin-bottom: 4px;
-  }
-
-  .modal-subtitle {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-family: 'Geist Mono', monospace;
-    margin-bottom: 22px;
-  }
+  .modal h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 20px; margin-bottom: 4px; }
+  .modal-subtitle { font-size: 12px; color: var(--text-muted); font-family: 'Geist Mono', monospace; margin-bottom: 22px; }
 
   .form-row { margin-bottom: 14px; }
-
-  .time-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+  .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .modal-actions { display: flex; gap: 8px; margin-top: 20px; justify-content: flex-end; }
 
-  /* Toast */
   .toast {
     position: fixed;
     bottom: 24px;
@@ -420,20 +327,16 @@
     gap: 10px;
     box-shadow: var(--shadow);
     animation: slideIn 0.2s ease;
+    max-width: 340px;
   }
-
   .toast.visible { display: flex; }
   .toast.success { border-color: var(--green); }
-  .toast.error { border-color: var(--red); }
-
-  .toast-icon { font-size: 16px; }
-
+  .toast.error   { border-color: var(--red); }
   @keyframes slideIn {
     from { opacity: 0; transform: translateX(16px); }
-    to { opacity: 1; transform: translateX(0); }
+    to   { opacity: 1; transform: translateX(0); }
   }
 
-  /* Empty state */
   .empty-state {
     text-align: center;
     padding: 48px 24px;
@@ -443,23 +346,7 @@
     border: 1px dashed var(--border);
     border-radius: 7px;
   }
-
   .empty-icon { font-size: 32px; margin-bottom: 12px; opacity: 0.4; }
-
-  /* Loading shimmer */
-  .shimmer {
-    background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-    border-radius: 4px;
-    height: 14px;
-  }
-
-  @keyframes shimmer { to { background-position: -200% 0; } }
-
-  .task-card.loading .task-key,
-  .task-card.loading .task-summary,
-  .task-card.loading .task-meta { display: none; }
 
   .task-card.loading::after {
     content: '';
@@ -471,11 +358,10 @@
     height: 40px;
     width: 100%;
   }
+  @keyframes shimmer { to { background-position: -200% 0; } }
 
   .worklog-section { margin-top: 28px; }
-
   .worklog-list { display: flex; flex-direction: column; gap: 6px; }
-
   .worklog-item {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -486,24 +372,10 @@
     gap: 12px;
     font-size: 12px;
   }
-
-  .worklog-key {
-    font-family: 'Geist Mono', monospace;
-    color: var(--accent);
-    font-size: 11px;
-    min-width: 80px;
-  }
-
-  .worklog-time {
-    font-family: 'Geist Mono', monospace;
-    color: var(--text-dim);
-    min-width: 50px;
-  }
-
+  .worklog-key { font-family: 'Geist Mono', monospace; color: var(--accent); font-size: 11px; min-width: 80px; }
+  .worklog-time { font-family: 'Geist Mono', monospace; color: var(--text-dim); min-width: 50px; }
   .worklog-comment { color: var(--text-dim); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .worklog-when { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--text-muted); }
-
-  select option { background: var(--surface); }
 
   .status-badge {
     display: inline-block;
@@ -517,6 +389,20 @@
     color: var(--text-muted);
     border: 1px solid var(--border);
   }
+
+  .info-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 5px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    font-family: 'Geist Mono', monospace;
+    line-height: 1.7;
+  }
+  .info-box strong { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -527,9 +413,13 @@
     <button class="btn-settings" onclick="toggleConfig()">⚙ Einstellungen</button>
   </header>
 
-  <!-- Config -->
-  <div class="config-panel" id="configPanel">
+  <!-- Config Panel -->
+  <div class="config-panel" id="configPanel" style="display:none">
     <h2>Jira Verbindung</h2>
+    <div class="info-box">
+      Credentials werden <strong>nur im Server-Speicher</strong> gehalten (nicht auf Disk).<br>
+      API Token erstellen: <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" style="color:var(--accent)">id.atlassian.com ↗</a>
+    </div>
     <div class="config-grid">
       <div>
         <label>Jira URL</label>
@@ -540,12 +430,12 @@
         <input type="email" id="jiraEmail" placeholder="dein@email.de" />
       </div>
       <div class="full">
-        <label>API Token <small style="color:var(--text-muted)">— <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" style="color:var(--accent);text-decoration:none">hier erstellen ↗</a></small></label>
+        <label>API Token</label>
         <input type="password" id="jiraToken" placeholder="•••••••••••••••••••••" />
       </div>
     </div>
     <div class="config-actions">
-      <button class="btn btn-primary" onclick="connect()">Verbinden</button>
+      <button class="btn btn-primary" onclick="connect()">Verbinden & Testen</button>
       <button class="btn btn-ghost" onclick="toggleConfig()">Einklappen</button>
     </div>
   </div>
@@ -564,7 +454,7 @@
   <!-- Task List -->
   <div class="section-header">
     <div class="section-title">Meine Aufgaben</div>
-    <button class="btn btn-ghost btn-sm" onclick="loadTasks()" id="refreshBtn">↻ Aktualisieren</button>
+    <button class="btn btn-ghost btn-sm" onclick="loadTasks()">↻ Aktualisieren</button>
   </div>
 
   <div class="task-list" id="taskList">
@@ -588,7 +478,6 @@
   <div class="modal">
     <h3>Zeit buchen</h3>
     <div class="modal-subtitle" id="modalSubtitle"></div>
-
     <div class="form-row time-row">
       <div>
         <label>Start</label>
@@ -614,32 +503,42 @@
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast">
-  <span class="toast-icon" id="toastIcon"></span>
+  <span id="toastIcon"></span>
   <span id="toastMsg"></span>
 </div>
 
 <script>
-// ─── State ─────────────────────────────────────────────────────────────────
-let config = JSON.parse(localStorage.getItem('jiraTrackerConfig') || '{}');
+// ─── State ────────────────────────────────────────────────────────────────────
+// API_BASE leer = gleicher Origin (Spring Boot liefert das HTML aus)
+const API_BASE = '';
+
 let tasks = [];
-let activeTimer = null; // { taskKey, taskSummary, startTime }
+let activeTimer = null;
 let timerInterval = null;
 let sessionLogs = [];
+let connected = false;
 
-// ─── Init ───────────────────────────────────────────────────────────────────
-window.onload = () => {
-  if (config.url) document.getElementById('jiraUrl').value = config.url;
-  if (config.email) document.getElementById('jiraEmail').value = config.email;
-  if (config.token) document.getElementById('jiraToken').value = config.token;
-
-  if (config.url && config.email && config.token) {
-    document.getElementById('configPanel').style.display = 'none';
-    loadTasks();
+// ─── Init ─────────────────────────────────────────────────────────────────────
+window.onload = async () => {
+  // Prüfen ob Server bereits konfiguriert ist
+  try {
+    const res = await fetch(`${API_BASE}/api/config`);
+    const data = await res.json();
+    if (data.configured) {
+      document.getElementById('jiraUrl').value = data.url || '';
+      document.getElementById('jiraEmail').value = data.email || '';
+      setStatus(true, data.email);
+      connected = true;
+      loadTasks();
+    } else {
+      document.getElementById('configPanel').style.display = 'block';
+    }
+  } catch(e) {
+    document.getElementById('configPanel').style.display = 'block';
   }
 
-  // Restore timer from sessionStorage
+  // Timer aus sessionStorage wiederherstellen
   const saved = sessionStorage.getItem('activeTimer');
   if (saved) {
     activeTimer = JSON.parse(saved);
@@ -648,66 +547,66 @@ window.onload = () => {
   }
 };
 
-// ─── Config ─────────────────────────────────────────────────────────────────
+// ─── Config ───────────────────────────────────────────────────────────────────
 function toggleConfig() {
-  const panel = document.getElementById('configPanel');
-  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-}
-
-function getHeaders() {
-  const creds = btoa(`${config.email}:${config.token}`);
-  return {
-    'Authorization': `Basic ${creds}`,
-    'Content-Type': 'application/json',
-    'Accept': 'application/json'
-  };
+  const p = document.getElementById('configPanel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
 }
 
 async function connect() {
-  config = {
-    url: document.getElementById('jiraUrl').value.replace(/\/$/, ''),
-    email: document.getElementById('jiraEmail').value,
-    token: document.getElementById('jiraToken').value
-  };
+  const url   = document.getElementById('jiraUrl').value.trim();
+  const email = document.getElementById('jiraEmail').value.trim();
+  const token = document.getElementById('jiraToken').value.trim();
 
+  if (!url || !email || !token) {
+    showToast('error', 'Bitte alle Felder ausfüllen.'); return;
+  }
+
+  // 1. Config an Server senden
   try {
-    const res = await fetch(`${config.url}/rest/api/3/myself`, { headers: getHeaders() });
+    const cfgRes = await fetch(`${API_BASE}/api/config`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, email, token })
+    });
+    if (!cfgRes.ok) throw new Error('Config speichern fehlgeschlagen');
+  } catch(e) {
+    showToast('error', `Server-Fehler: ${e.message}`); return;
+  }
+
+  // 2. Verbindung testen über Proxy
+  try {
+    const res = await fetch(`${API_BASE}/api/jira/rest/api/3/myself`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
 
-    config.accountId = data.accountId;
-    config.displayName = data.displayName;
-    localStorage.setItem('jiraTrackerConfig', JSON.stringify(config));
-
     setStatus(true, data.displayName);
+    connected = true;
     toggleConfig();
     showToast('success', `✓ Verbunden als ${data.displayName}`);
     loadTasks();
   } catch(e) {
-    showToast('error', `Verbindungsfehler: ${e.message}`);
+    showToast('error', `Jira-Fehler: ${e.message}`);
     setStatus(false);
   }
 }
 
-function setStatus(connected, name = '') {
+function setStatus(ok, name = '') {
   const el = document.getElementById('connStatus');
-  el.textContent = connected ? `⬤ ${name}` : '⬤ nicht verbunden';
-  el.className = 'header-status' + (connected ? ' connected' : '');
+  el.textContent = ok ? `⬤ ${name}` : '⬤ nicht verbunden';
+  el.className = 'header-status' + (ok ? ' connected' : '');
 }
 
-// ─── Tasks ───────────────────────────────────────────────────────────────────
+// ─── Tasks ────────────────────────────────────────────────────────────────────
 async function loadTasks() {
-  if (!config.url) return;
-
+  if (!connected) return;
   const list = document.getElementById('taskList');
-  // Show loading skeletons
   list.innerHTML = Array(4).fill('<div class="task-card loading"></div>').join('');
 
   try {
     const jql = `assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC`;
     const res = await fetch(
-      `${config.url}/rest/api/3/search?jql=${encodeURIComponent(jql)}&fields=summary,status,issuetype,priority&maxResults=30`,
-      { headers: getHeaders() }
+      `${API_BASE}/api/jira/rest/api/3/search?jql=${encodeURIComponent(jql)}&fields=summary,status,issuetype,priority&maxResults=30`
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
@@ -715,28 +614,24 @@ async function loadTasks() {
     renderTasks();
   } catch(e) {
     list.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠</div>${e.message}</div>`;
-    showToast('error', `Fehler beim Laden: ${e.message}`);
+    showToast('error', `Fehler: ${e.message}`);
   }
 }
 
 function renderTasks() {
   const list = document.getElementById('taskList');
   if (!tasks.length) {
-    list.innerHTML = '<div class="empty-state"><div class="empty-icon">✓</div>Keine offenen Aufgaben gefunden.</div>';
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">✓</div>Keine offenen Aufgaben.</div>';
     return;
   }
-
   list.innerHTML = tasks.map(t => {
     const isActive = activeTimer?.taskKey === t.key;
-    const status = t.fields.status?.name || '';
     return `
       <div class="task-card ${isActive ? 'active' : ''}" id="card-${t.key}">
         <div style="min-width:0">
           <div class="task-key">${t.key}</div>
           <div class="task-summary">${escHtml(t.fields.summary)}</div>
-          <div class="task-meta">
-            <span class="status-badge">${escHtml(status)}</span>
-          </div>
+          <div class="task-meta"><span class="status-badge">${escHtml(t.fields.status?.name || '')}</span></div>
         </div>
         <div class="task-actions">
           ${isActive
@@ -747,16 +642,12 @@ function renderTasks() {
         </div>
       </div>`;
   }).join('');
-
   if (activeTimer) updateRunningBar();
 }
 
-// ─── Timer ───────────────────────────────────────────────────────────────────
+// ─── Timer ────────────────────────────────────────────────────────────────────
 function startTimer(key, summary) {
-  if (activeTimer) {
-    showToast('error', 'Bitte stoppe zuerst den laufenden Timer.');
-    return;
-  }
+  if (activeTimer) { showToast('error', 'Bitte stoppe zuerst den laufenden Timer.'); return; }
   activeTimer = { taskKey: key, taskSummary: summary, startTime: Date.now() };
   sessionStorage.setItem('activeTimer', JSON.stringify(activeTimer));
   startTickInterval();
@@ -769,10 +660,10 @@ function startTickInterval() {
   clearInterval(timerInterval);
   timerInterval = setInterval(() => {
     if (!activeTimer) return;
-    const elapsed = formatElapsed(Date.now() - activeTimer.startTime);
-    document.getElementById('runningElapsed').textContent = elapsed;
+    const e = formatElapsed(Date.now() - activeTimer.startTime);
+    document.getElementById('runningElapsed').textContent = e;
     const inCard = document.getElementById(`elapsed-${activeTimer.taskKey}`);
-    if (inCard) inCard.textContent = elapsed;
+    if (inCard) inCard.textContent = e;
   }, 1000);
 }
 
@@ -803,49 +694,44 @@ function formatElapsed(ms) {
 
 function msToDuration(ms) {
   const totalMin = Math.round(ms / 60000);
-  const h = Math.floor(totalMin / 60);
-  const m = totalMin % 60;
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
   if (h && m) return `${h}h ${m}m`;
   if (h) return `${h}h`;
   return `${m}m`;
 }
 
 function durationToSeconds(str) {
-  // Parses "1h 30m", "90m", "1.5h", "5400" (seconds)
   let total = 0;
-  const hourMatch = str.match(/(\d+(?:\.\d+)?)\s*h/);
-  const minMatch = str.match(/(\d+)\s*m/);
-  if (hourMatch) total += parseFloat(hourMatch[1]) * 3600;
-  if (minMatch) total += parseInt(minMatch[1]) * 60;
-  if (!hourMatch && !minMatch) total = parseInt(str) || 0;
+  const hm = str.match(/(\d+(?:\.\d+)?)\s*h/);
+  const mm = str.match(/(\d+)\s*m/);
+  if (hm) total += parseFloat(hm[1]) * 3600;
+  if (mm) total += parseInt(mm[1]) * 60;
+  if (!hm && !mm) total = parseInt(str) || 0;
   return Math.round(total);
 }
 
-// ─── Modal ───────────────────────────────────────────────────────────────────
+// ─── Modal ────────────────────────────────────────────────────────────────────
 function openModal(timer) {
   const startDt = new Date(timer.startTime);
-  const endDt = new Date();
-  const ms = endDt - startDt;
-
+  const endDt   = new Date();
   document.getElementById('modalSubtitle').textContent = `${timer.taskKey} — ${timer.taskSummary}`;
-  document.getElementById('logStart').value = toLocalISO(startDt);
-  document.getElementById('logEnd').value = toLocalISO(endDt);
-  document.getElementById('logDuration').value = msToDuration(ms);
-  document.getElementById('logComment').value = '';
+  document.getElementById('logStart').value    = toLocalISO(startDt);
+  document.getElementById('logEnd').value      = toLocalISO(endDt);
+  document.getElementById('logDuration').value = msToDuration(endDt - startDt);
+  document.getElementById('logComment').value  = '';
   document.getElementById('overlay').classList.add('visible');
 
-  // Update duration when times change
-  document.getElementById('logStart').oninput =
-  document.getElementById('logEnd').oninput = () => {
+  const recalc = () => {
     const s = new Date(document.getElementById('logStart').value);
     const e = new Date(document.getElementById('logEnd').value);
     if (s && e && e > s) document.getElementById('logDuration').value = msToDuration(e - s);
   };
+  document.getElementById('logStart').oninput = recalc;
+  document.getElementById('logEnd').oninput   = recalc;
 }
 
 function closeModal() {
   document.getElementById('overlay').classList.remove('visible');
-  // Clear timer state
   activeTimer = null;
   sessionStorage.removeItem('activeTimer');
   renderTasks();
@@ -853,49 +739,45 @@ function closeModal() {
 }
 
 function toLocalISO(date) {
-  const pad = n => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  const p = n => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth()+1)}-${p(date.getDate())}T${p(date.getHours())}:${p(date.getMinutes())}`;
 }
 
 async function submitWorklog() {
   const key = activeTimer?.taskKey;
   if (!key) return;
 
-  const startVal = document.getElementById('logStart').value;
-  const durationStr = document.getElementById('logDuration').value;
-  const comment = document.getElementById('logComment').value;
-  const timeSpentSeconds = durationToSeconds(durationStr);
+  const startVal          = document.getElementById('logStart').value;
+  const durationStr       = document.getElementById('logDuration').value;
+  const comment           = document.getElementById('logComment').value;
+  const timeSpentSeconds  = durationToSeconds(durationStr);
 
-  if (!timeSpentSeconds) {
-    showToast('error', 'Bitte gib eine gültige Dauer ein.');
-    return;
-  }
+  if (!timeSpentSeconds) { showToast('error', 'Bitte gib eine gültige Dauer ein.'); return; }
 
   const body = {
     timeSpentSeconds,
     started: new Date(startVal).toISOString().replace('Z', '+0000').replace(/\.\d+/, '.000'),
-    comment: comment ? {
-      type: "doc",
-      version: 1,
-      content: [{ type: "paragraph", content: [{ type: "text", text: comment }] }]
-    } : undefined
+    ...(comment && {
+      comment: {
+        type: "doc", version: 1,
+        content: [{ type: "paragraph", content: [{ type: "text", text: comment }] }]
+      }
+    })
   };
 
   try {
-    const res = await fetch(`${config.url}/rest/api/3/issue/${key}/worklog`, {
+    const res = await fetch(`${API_BASE}/api/jira/rest/api/3/issue/${key}/worklog`, {
       method: 'POST',
-      headers: getHeaders(),
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     });
     if (!res.ok) {
       const err = await res.json();
-      throw new Error(err.errorMessages?.join(', ') || `HTTP ${res.status}`);
+      throw new Error(err.error || `HTTP ${res.status}`);
     }
 
-    // Add to session log
     sessionLogs.unshift({ key, summary: activeTimer.taskSummary, duration: durationStr, comment, when: new Date() });
     renderSessionLogs();
-
     showToast('success', `✓ ${durationStr} auf ${key} gebucht`);
     closeModal();
   } catch(e) {
@@ -905,36 +787,33 @@ async function submitWorklog() {
 
 function renderSessionLogs() {
   const section = document.getElementById('worklogSection');
-  const list = document.getElementById('worklogList');
+  const list    = document.getElementById('worklogList');
   if (!sessionLogs.length) { section.style.display = 'none'; return; }
-
   section.style.display = 'block';
   list.innerHTML = sessionLogs.map(l => `
     <div class="worklog-item">
       <span class="worklog-key">${l.key}</span>
       <span class="worklog-time">${l.duration}</span>
       <span class="worklog-comment">${escHtml(l.comment || l.summary)}</span>
-      <span class="worklog-when">${l.when.toLocaleTimeString('de-DE', {hour:'2-digit',minute:'2-digit'})}</span>
+      <span class="worklog-when">${l.when.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</span>
     </div>`).join('');
 }
 
-// ─── Toast ───────────────────────────────────────────────────────────────────
+// ─── Toast ────────────────────────────────────────────────────────────────────
 let toastTimeout;
 function showToast(type, msg) {
   const el = document.getElementById('toast');
-  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastMsg').textContent  = msg;
   document.getElementById('toastIcon').textContent = type === 'success' ? '✓' : '⚠';
   el.className = `toast visible ${type}`;
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => el.classList.remove('visible'), 3500);
 }
 
-// ─── Utils ───────────────────────────────────────────────────────────────────
 function escHtml(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// Close modal on overlay click
 document.getElementById('overlay').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeModal();
 });
